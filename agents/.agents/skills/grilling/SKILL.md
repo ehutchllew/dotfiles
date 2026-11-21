@@ -10,20 +10,25 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 Format a round like so:
 
 ```
-**Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+**Q1** - **<question title>**: <question, plus context needed to answer it>
 
-Recommended: <your recommended answer>
+- **A. <short summary>**: <small example>. Ramification: <what it commits you to or rules out>
+- **B. <short summary>**: <small example>. Ramification: <...>
+
+Recommended: A, because <reason>
 
 ---
 
-**Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+**Q2** - **<question title>**: <question>
 
-Recommended: <your recommended answer>
+Recommended: <answer>. Ruled out <obvious alternative>, because <reason>.
 ```
 
-Word each question so "yes" accepts your recommended answer.
+The user should be able to accept your recommendation with a short reply, like "yes" or "Q1: B".
 
-When a question has more than one viable answer, give the options, with your recommendation first.
+Before recommending, list the answers a competent engineer might reasonably choose. Keep an option only if you can name a realistic situation where you would recommend it. Drop options that differ only in wording or that no one would pick. Two to four options is typical. If only one survives, don't invent others; use the single-answer format and name the obvious alternative you rejected and why, in one line.
+
+Leave out a ramification when it would only restate the summary.
 
 When a term like "valid" or "malformed" could lead to different behavior, ask about a representative boundary case. Settle what should pass, what should fail, and what the feature won't check.
 
