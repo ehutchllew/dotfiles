@@ -37,6 +37,8 @@ If you haven't inspected the code that the spec touches, do so. Use the terms in
 
 Look for prefactoring that would make the feature tickets smaller or simpler. Plan each prefactor as its own ticket that comes before the tickets it helps.
 
+Keep each behavior in the module the spec names. If the spec doesn't name one, follow the repo's existing module boundaries.
+
 ## 3. Draft the tickets
 
 ### Implementation tickets

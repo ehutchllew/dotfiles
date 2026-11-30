@@ -20,9 +20,9 @@ This guide covers ticket content and relationships.
   - Implementation: the behavior this ticket makes work, from the user's point of view.
   - Acceptance: "Review the complete feature against the spec."
   - Manual: the action the user takes.
-- Acceptance criteria: each criterion can be checked on its own. Each is one line.
+- Acceptance criteria: each criterion can be checked on its own. Each is one line. Include agreed examples that apply to the ticket.
 - Verification:
-  - Implementation and acceptance: commands from the spec's Testing decisions.
+  - Implementation and acceptance: commands from the spec's Testing decisions. For an implementation ticket, name the module or integration check the spec assigns to cover the change, if any. Refer to the spec for detailed test scenarios.
   - Manual: the steps the user follows and the evidence to record.
 - Out of scope: nearby work this ticket must not touch, usually work that belongs to another ticket.
 
@@ -33,11 +33,11 @@ This guide covers ticket content and relationships.
 
 ## Example
 
-The spec is at revision 1 with one story. `US 1` asks for item counts in the order summary. Its Testing decisions name `npm test` and one manual check on a phone. All three tickets cover `US 1`.
+The spec is at revision 1 with one story. `US 1` asks for item counts in the order summary. Its Testing decisions assign the count tests to the order summary module, name `npm test`, and call for a manual check on a phone. All three tickets cover `US 1`.
 
 | Kind | What to build | Acceptance criteria | Verification | Blockers |
 | --- | --- | --- | --- | --- |
-| implementation | Show the total item quantity in the order summary. | An empty order shows zero. The count equals the sum of item quantities. | Run `npm test`. | None. |
+| implementation | Show the total item quantity in the order summary. | An empty order shows zero. The count equals the sum of item quantities. | Cover the count in the order summary module's tests. Run `npm test`. | None. |
 | manual | Check item counts on a phone. | The count is readable without zooming. | Record the device and a screenshot in a comment. | The implementation ticket. |
 | acceptance | Review the complete feature against the spec. | Every story works. Feature verification passes. | Run `npm test` and check the manual evidence. | Both other tickets. |
 
