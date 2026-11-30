@@ -10,9 +10,9 @@ Each behavior has one feature module that owns it: a cohesive module that encaps
 
 ## Tests
 
-A test file covers only the behavior its module owns, or a subset of that behavior, through inputs and outputs. A caller's test may drive a collaborator only to check the caller's own output.
+Module tests check the behavior the module owns through its public interface. Use integration tests to check how modules work together without repeating each module's test cases.
 
-- Wrong owner: if the test re-checks cases another module owns, then keep them in the owner's tests and test only the caller's wiring here.
+- Wrong owner: if a module test re-checks cases another module owns, then keep those cases in the owner's tests and check only the caller's behavior here.
 - Repeated case: if more than one file, or test case, tests the same behavior without any differences, then keep only one.
 - Internals: if the test asserts on a collaborator's internal state or a private helper, then refocus on the module's output instead.
 - Test data: if a test calls the code it’s testing to get an input or an expected result, then use a value or a fixture instead.

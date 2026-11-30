@@ -18,7 +18,7 @@ Write both from the user's point of view.
 ### User stories
 
 - Write each story as "As a <actor>, I want <capability>, so that <benefit>". Stories have IDs such as `US 1` and `US 2`.
-- Example: "As a mobile bank customer, I want to see the balance on my accounts, so that I can make better decisions about my spending"
+- Example: "As a mobile bank customer, I want to see the balance on my accounts, so that I can make better decisions about my spending".
 - Cover every behavior the feature needs. Don't add stories nobody asked for.
 - Add new stories at the end. Edit or withdraw existing stories without renumbering or reusing their IDs.
 
@@ -26,21 +26,21 @@ Write both from the user's point of view.
 
 List the decisions made. These can include:
 
-- modules to build or change, and their interfaces
-- technical clarifications from the user
-- architectural decisions
-- schema changes
-- API contracts
-- specific interactions
+- feature modules to build or change, the behavior each owns, and their public interfaces.
+- technical clarifications from the user.
+- architectural decisions.
+- schema changes.
+- API contracts.
+- specific interactions.
 
 ### Testing decisions
 
 List the decisions made. Include:
 
-- which modules get tests
-- prior art: similar tests already in the codebase
-- the exact commands that run the tests and other checks, such as typecheck and lint
-- checks only the user can do, such as a manual QA pass
+- the cases to test, grouped by the module that owns the behavior, plus any checks that span modules.
+- prior art: similar tests already in the codebase.
+- the exact commands that run the tests and other checks, such as typecheck and lint.
+- checks only the user can do, such as a manual QA pass.
 
 ### Out of scope
 
@@ -60,4 +60,4 @@ A revision is a change the user approved to User stories, Implementation decisio
 
 Fixes that don't change meaning, such as typos and wording, are editorial and keep the revision.
 
-The attempt limit sets how many implementation attempts each ticket gets. Keep the default of 3 unless the user asks for another positive integer. Changing it isn't a revision.
+The attempt limit sets how many implementation attempts each ticket gets. Keep the default of 5 unless the user asks for another positive integer. Changing it isn't a revision.

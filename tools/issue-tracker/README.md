@@ -74,7 +74,7 @@ A document's hash is `sha256:` plus the first 16 hex digits of the SHA-256 of it
 # <Feature name>
 
 Revision: 1
-Attempt limit: 3
+Attempt limit: 5
 
 ## Problem statement
 ## Solution
@@ -92,7 +92,7 @@ US 1: As a <actor>, I want <capability>, so that <benefit>
 - Revision 1: <summary>
 ```
 
-- `Attempt limit:` defaults to 3 when missing.
+- `Attempt limit:` defaults to 5 when missing.
 - Story IDs run from `US 1` without gaps. They never change. A withdrawn story keeps its ID with the text `Withdrawn in revision <n>.`
 - `spec edit` needs `change: editorial` or `change: revision` for content changes. A revision needs `approved: true` and a `history` line. The CLI adds 1 to `Revision:` and appends the Change history entry. It doesn't decide whether a change is editorial.
 

@@ -8,7 +8,7 @@ import (
 )
 
 // DefaultAttemptLimit applies when a spec has no `Attempt limit:` line.
-const DefaultAttemptLimit = 3
+const DefaultAttemptLimit = 5
 
 // SpecMetaOrder is the canonical order of spec metadata lines.
 var SpecMetaOrder = []string{"Revision", "Attempt limit"}

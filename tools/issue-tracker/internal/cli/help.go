@@ -3,8 +3,10 @@ package cli
 import (
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
+	"github.com/ehutchllew/dotfiles/tools/issue-tracker/internal/doc"
 	"github.com/ehutchllew/dotfiles/tools/issue-tracker/internal/tracker"
 )
 
@@ -73,7 +75,7 @@ Prints the spec body and its hash.
 	"spec create": `Usage: issue-tracker spec create FEATURE --input FILE
 
 Creates .scratch/FEATURE/spec.md at revision 1. Stories are numbered
-US 1, US 2, ... in order. Optional: attempt_limit (default 3),
+US 1, US 2, ... in order. Optional: attempt_limit (default ` + strconv.Itoa(doc.DefaultAttemptLimit) + `),
 assumptions, further_notes, history (default "Initial spec.").
 
 Input:

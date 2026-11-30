@@ -1,7 +1,7 @@
 # Order summary
 
 Revision: 1
-Attempt limit: 3
+Attempt limit: 5
 
 ## Problem statement
 
