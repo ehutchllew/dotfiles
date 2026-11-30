@@ -49,17 +49,20 @@ An empty diff ends a change review with "No changes to review." In the other mod
 1. Verification runs on the working tree, so the working tree must hold the code under review:
    - If the target is the working tree, run there.
    - If the target is a commit, run only when `git status --short` prints nothing and `git diff --name-only <target> HEAD` lists nothing, or only spec and ticket files. Otherwise report verification as `blocked` and list what differs.
-2. Run the verification commands yourself, even when someone reports they passed. Record each command and its result.
-3. In feature acceptance, check that the evidence on manual tickets covers the required scenarios for the code under review. Reuse earlier evidence if the relevant code and scenarios haven't changed. Don't perform a manual check yourself.
+2. Choose checks based on the range's diff, or the working tree's diff if it is the target. Include the behavior the diff changes and code that depends on it.
+    - Run every check that pertains to these changes. No need to run checks that aren't affected by the diff's changes.
+    - On feature acceptance, ensure all required checks pass.
+3. For the relevant checks you've identified in step 2 above, run them yourself even when someone else reports they passed. The one exception is for checks you've previously run that haven't had any code changes since you last ran the verifications. If you do reuse a result report it as being a reused result.
+4. In feature acceptance, check that the evidence on manual tickets covers the required scenarios for the code under review. Reuse earlier evidence if the relevant code and scenarios haven't changed. Don't perform a manual check yourself.
 
 Report one verification status:
 
 | Status | When |
 | --- | --- |
-| `passed` | Every command ran and succeeded, and the required manual evidence applies to the target. |
-| `failed` | A command ran and failed. |
-| `blocked` | There are no commands, a command couldn't run, required manual evidence is missing or stale, or the working tree doesn't hold the target's code. |
-| `not run` | Change review only, when there are no commands. |
+| `passed` | Every command ran succeeded, every reused result is fresh, and the required manual evidence applies to the target. |
+| `failed` | A check ran and failed. |
+| `blocked` | A check could not run, required manual evidence is missing or stale, or the working tree doesn't hold the target's code. |
+| `not run` | Change review only, when no check applies. |
 
 ## 4. Find standards sources
 
@@ -69,7 +72,7 @@ Read these, in order, when present:
 2. `CONTRIBUTING.md`
 3. Other documented coding rules in the repo.
 
-Also read the [smell baseline](references/smell-baseline.md).
+Also read the [smell baseline](references/smell-baseline.md) and the [boundary baseline](references/boundary-baseline.md).
 
 ## 5. Review the two axes
 
@@ -79,7 +82,9 @@ Report earlier not-blocking findings that are now gone as `Fixed:`. Don't repeat
 
 ### Standards
 
-Review only the changed code and earlier blocking Standards findings. Documented repo rules override the smell baseline. Skip anything tooling enforces. Cite the file, hunk, and rule for each finding.
+Review only the changed code and earlier blocking Standards findings. Documented repo rules override the baselines. Skip anything tooling enforces. Cite the file, hunk, and rule for each finding.
+
+In feature accpetance, also check the tests added across every ticket in the range against the boundary baseline. If any tests violate the boundary, name them, their location, and the module that owns the behavior.
 
 ### Spec
 
@@ -103,7 +108,7 @@ Label each finding with a category:
 | unrequested | yes | Behavior nobody asked for. |
 | unresolved earlier finding | yes | An earlier blocking finding is still present. |
 | failed verification | yes | A failed command shows unmet behavior. Name the behavior. |
-| smell | no | Code matches a smell in the baseline. |
+| smell | no | Code or a test matches an entry in a baseline. |
 | ticket problem | no | Feature acceptance only. A ticket is inconsistent with the spec or code. |
 
 Blocked verification isn't a finding. It shows only in the verification status.
@@ -121,7 +126,7 @@ Reviewed `<base>..<target>` in <change review | ticket review | feature acceptan
 
 Status: <passed | failed | blocked | not run>
 
-<each command and its result, manual evidence checked, and the reason if blocked>
+<each command and its result, skipped checks and why, manual evidence checked, and the reason if blocked>
 
 ## Standards
 
