@@ -1,11 +1,14 @@
 ---
 name: ralph
-description: Run a resumable Ralph loop from a feature's spec and tickets. Dispatch fresh implementers and reviewers, then a final feature reviewer. Use only when the user asks to run a Ralph loop on a spec or feature.
+description: Run a resumable Ralph loop from a feature's spec and tickets. Dispatch implementers and reviewers, resume them within a run after a send-back, then dispatch a fresh final feature reviewer.
+disable-model-invocation: true
+metadata:
+    opencode/autoinvoke: false
 ---
 
 # Ralph
 
-You are the orchestrator. You pick the next ticket, dispatch a fresh subagent to work on it, and record the result on the ticket. Then you repeat.
+You are the orchestrator. You pick the next ticket, dispatch a subagent to work on it, and record the result on the ticket. Then you repeat.
 
 You make every ticket write, through `issue-tracker` operations, and commit the ticket files. You never edit source code, read diffs, or run verification commands. Children do that.
 
@@ -64,11 +67,19 @@ Give each child the feature slug and ticket number. Children read the spec and t
 
 Implementers need edit, shell, and commit access. Reviewers need read and shell access.
 
+During the current run, keep a separate `sessionID` for each implementation ticket's implementer and reviewer. After a `send-back`, resume that ticket's implementer. After the next handoff, resume that ticket's reviewer. Pass the saved `sessionID` to `subagent` with the role's follow-up prompt. If no usable ID is available, start a fresh session with the full prompt and save the new ID.
+
+Start a fresh session for every acceptance review and investigation.
+
 ### 3. Record the result
 
-If the reply is missing or malformed, including unknown or duplicate criterion IDs, or `git status --short` isn't empty, follow [Recovery](#recovery).
+If the reply is missing or malformed, or `git status --short` isn't empty, follow [Recovery](#recovery). A reply is malformed if it has unknown or duplicate criterion IDs. A reviewer's reply must include `target_commit`. A non-null value must match the ticket's `Target commit:` at dispatch. Accept `null` only when verification is `blocked` because the reviewer couldn't pin the target.
 
-Record each result with one operation. For review, include the command results, manual evidence checked, not-blocking findings, findings resolved as fixed, and any questions as notes.
+Record each result with one operation. For a review:
+
+- In `verification`, record each command, its result, and whether the reviewer ran it or reused an earlier result. For a reused result, include the target where the command ran.
+- Use the operation's fields for manual evidence, not-blocking findings, and findings resolved as fixed.
+- In `notes`, add `Reviewed target: <target_commit>` if the reviewer pinned a target. Put any open questions there too.
 
 After an implementer:
 

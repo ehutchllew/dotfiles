@@ -14,8 +14,12 @@ Ticket: <ticket number>
    - its Verification section names no commands.
 3. Find this ticket's earlier commits with `git log --grep='^<NN>: ' BASE..HEAD`, where BASE is the ticket's `Base commit:`. Build on them. Fix every blocking finding in this ticket's comments that is still unresolved. Act only on this ticket's comments, never on another ticket's.
 4. Implement only what the ticket asks. Leave its Out of scope items alone.
-5. Run every command in the ticket's Verification section.
-6. Commit your work. Start every commit subject with `<NN>: `, such as `<NN>: add order totals`. Leave no uncommitted changes, and never discard work.
+5. Keep each behavior and its tests in the module that owns it. Follow the ownership named in the spec. If the spec is silent, follow the repo's existing module boundaries. If you can't follow the specified ownership, stop and report the conflict. Call other modules through their public interfaces and leave their decisions to them.
+    - Check existing coverage first. Add or update a test only if the existing tests would miss behavior the ticket requires or a regression it fixes.
+    - Test at the narrowest interface that can catch the problem. Use an integration test when the behavior depends on modules working together.
+    - Remove any tests this ticket adds that duplicate existing coverage.
+6. Run every command in the ticket's Verification section.
+7. Commit your work. Start every commit subject with `<NN>: `, such as `<NN>: add order totals`. Leave no uncommitted changes, and never discard work.
 
 Reply `ready for review` only when you met every acceptance criterion and every verification command passes. If you can't get there, commit what you have and reply `stuck`.
 
@@ -30,4 +34,15 @@ Return one JSON object. Use criterion IDs from `ticket get`, not the criterion t
 {"outcome":"ready for review", "criteria_met":["C01"], "verification":["npm test passed"], "notes":[], "reason":""}
 
 Use `stuck` or `precondition failed` and give a reason when you can't hand off. List each verification command and its result, including failures or skips. Use `notes` for evidence the reviewer can't reproduce.
+```
+
+## Follow-up prompt
+
+Send this when you resume the same implementer after a `send-back`.
+
+```text
+Feature: <feature slug>
+Ticket: <ticket number>
+
+The reviewer sent this ticket back. Use issue-tracker to read the ticket and its current comments again, since they changed. Fix every unresolved blocking finding and unmet criterion, following the same steps and rules as before. Run every command in the ticket's Verification section, commit your work, and return the report in the same JSON format.
 ```
