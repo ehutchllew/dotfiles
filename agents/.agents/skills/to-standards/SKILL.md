@@ -34,12 +34,14 @@ This skill reads code but changes only `CODING_STANDARDS.md`. Replace secrets, s
    - Write each rule so a reviewer can tell whether a given line breaks it. Name what it applies to, such as exported fields or every identifier, when the code doesn't make that obvious.
    - Group rules under topic headings.
    - Put every rule about tests in one `## Testing` section, and always include it.
-5. If neither the docs nor the tests show any testing rules, propose these for the Testing section. They aim for the fewest tests that would catch a regression a caller would notice:
-   - Test each behavior through the narrowest stable interface that owns it, such as a package API, an HTTP endpoint, or a CLI command. Supply inputs and assert on returned values, errors, or state changes. Use a broader test only when the behavior depends on components working together.
+5. Always propose the ownership principle from the [boundary baseline](../code-review/references/boundary-baseline.md) and the testing rules below. Point out conflicts with the repo's existing rules or practices. Add a proposed rule only if the user agrees.
+   - Test each behavior through the narrowest stable interface of the feature module that owns it, such as a package API, an HTTP endpoint, or a CLI command. Supply inputs and assert on returned values, errors, or state changes. Use a broader test only when the behavior depends on components working together.
    - Don't repeat the same cases at another layer unless the broader test checks something different.
    - Cover normal use, meaningful limits and failures, and known regressions. Add rarer cases only when the spec requires them or a failure would be costly. Don't add a case just because it's possible.
    - Don't test private helpers, trivial code such as getters and constants, or third-party libraries.
    - Don't assert on details the behavior doesn't depend on, such as field order, whitespace, or log wording.
+   - Use values or fixtures for test inputs and expected results. Don't call the code under test to get them.
+   - Write each assertion so it can catch a regression in the behavior it checks.
    - Use parameterized or table-driven tests when cases run the same steps and differ only in inputs or expected results. Keep cases with different setup or behavior in separate tests.
 6. Show the user the draft and your questions. For an update, show only the changes and any new questions. Repeat until the user approves.
 7. Write the file. Commit only this file with the subject `standards: update`. Skip the commit if git ignores the file.
