@@ -5,30 +5,31 @@ description: Grill the user relentlessly about a plan, decision, or idea. Use wh
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question, provide multiple answer options, and give your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round. Number each question and recommend an answer. Then wait for the user's answers before the next round.
+
+List every distinct option the user could reasonably choose. Add as many lettered options as needed.
 
 Format a round like so:
 
-```
-**Q1** - **<question title>**: <question, plus context needed to answer it>
+```markdown
+**Q1. <question title>**: <question and any context needed to answer it>
 
-- **A. <short summary>**: <small example>. Ramification: <what it commits you to or rules out>
-- **B. <short summary>**: <small example>. Ramification: <...>
-- **N. <...>
+- **A. <short summary>**: <example or consequence, if useful>
+- **B. <short summary>**: <example or consequence, if useful>
+- **C. <short summary>**: <example or consequence, if useful>
 
-Recommended: <letter>, <reason and explanation>
+Recommended: <letter>, because <reason>.
 
 ---
 
-**Q2** - **<question title>**: <question, plus context needed to answer it>
+**Q2. <question title>**: <question and any context needed to answer it>
 
-- **A. <...>
-- **N. <...>
+- **A. <only reasonable option>**
 
-Recommended: <letter>, <reason and explanation>
+Recommended: A, because <reason>.
 ```
 
-The user should be able to accept your recommendation with a short reply, like "yes", "Q1: B", or "1. B".
+The user can reply "yes" to accept the recommendation in a one-question round or "yes to all" to accept every recommendation in the round. They can pick a specific option with "Q1: B" or "1. B".
 
 When a term like "valid" or "malformed" could lead to different behavior, ask about a representative boundary case. Settle what should pass, what should fail, and what the feature won't check.
 
