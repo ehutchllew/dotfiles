@@ -15,10 +15,10 @@ A test file covers only the behavior its module owns, or a subset of that behavi
 - Wrong owner: if the test re-checks cases another module owns, then keep them in the owner's tests and test only the caller's wiring here.
 - Repeated case: if more than one file, or test case, tests the same behavior without any differences, then keep only one.
 - Internals: if the test asserts on a collaborator's internal state or a private helper, then refocus on the module's output instead.
-- Built through another unit: if inputs come from calling another function under test, then pass literal values instead.
+- Test data: if a test calls the code it’s testing to get an input or an expected result, then use a value or a fixture instead.
+- Test helpers: if a helper sets a value that matters to the test, then pass that value to the helper from the test.
 - Untabled variants: if tests run the same steps with different inputs, including parallel features behind one guard, then create a table driven test.
 - Unreachable case: if the case can't affect the code path, such as a field the code never reads, then drop the test.
 - Vacuous assertion: if the assertion can't fail when the behavior regresses, then drop the assertion.
 - Walkthrough: if one test steps through more states than the code distinguishes, then keep the distinct transitions instead.
-- Unrequested case: if a test covers an extreme niche, or rare case that neither the spec nor a known bug requires, then drop the test case.
-
+- Unrequested case: if a test covers either an extreme niche case or a rare case that neither the spec nor a known bug requires, then flag it as a smell. If the spec requires the case, say so in the finding.

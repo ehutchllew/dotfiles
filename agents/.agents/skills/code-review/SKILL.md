@@ -50,7 +50,7 @@ An empty diff ends a change review with "No changes to review." In the other mod
    - If the target is the working tree, run there.
    - If the target is a commit, run only when `git status --short` prints nothing and `git diff --name-only <target> HEAD` lists nothing, or only spec and ticket files. Otherwise report verification as `blocked` and list what differs.
 2. Choose checks based on the range's diff, or the working tree's diff if it is the target. Include the behavior the diff changes and code that depends on it.
-    - Run every check that pertains to these changes. No need to run checks that aren't affected by the diff's changes.
+    - Run targeted checks for the changed behavior and any code it affects. Run a broader suite only if targeted checks leave a gap in that coverage or the review explicitly requires the broader run.
     - On feature acceptance, ensure all required checks pass.
 3. For the relevant checks you've identified in step 2 above, run them yourself even when someone else reports they passed. The one exception is for checks you've previously run that haven't had any code changes since you last ran the verifications. If you do reuse a result report it as being a reused result.
 4. In feature acceptance, check that the evidence on manual tickets covers the required scenarios for the code under review. Reuse earlier evidence if the relevant code and scenarios haven't changed. Don't perform a manual check yourself.
@@ -62,7 +62,7 @@ Report one verification status:
 | `passed` | Every command ran succeeded, every reused result is fresh, and the required manual evidence applies to the target. |
 | `failed` | A check ran and failed. |
 | `blocked` | A check could not run, required manual evidence is missing or stale, or the working tree doesn't hold the target's code. |
-| `not run` | Change review only, when no check applies. |
+| `not run` | Change review, or when no checks apply. |
 
 ## 4. Find standards sources
 
