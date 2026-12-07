@@ -4,10 +4,10 @@ This guide covers the spec's content and revision rules.
 
 ## Rules for the whole spec
 
-- Don't include file paths or code. They go stale. Sample terminal output and sample data are fine.
+- Don't include file paths or implementation code. They go stale. Sample terminal output and sample data are fine.
 - Name modules, but don't give their paths. Describe interfaces by their inputs and outputs.
 - Write a command exactly as typed in a terminal when it names no module path, such as `go test ./...`. Otherwise describe it by the module it runs and its arguments, such as "run the `ordersummary` command with `-code SAVE10`".
-- If a prototype produced a snippet that states a decision more precisely than prose, such as a state machine, reducer, schema, or type shape, include it in the matching implementation decision. Keep only the part that carries the decision, and note that it came from a prototype.
+- If a concise snippet states a decision more precisely than prose, such as a state machine, reducer, schema, or type shape, include it in the matching implementation decision. Keep only the part that carries the decision, and note if it came from a prototype.
 
 ## Sections
 

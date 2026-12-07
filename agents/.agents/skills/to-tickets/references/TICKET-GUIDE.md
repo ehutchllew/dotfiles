@@ -29,7 +29,8 @@ This guide covers ticket content and relationships.
 
 ## Rules
 
-- Follow the spec's rules for file paths, code, and commands: no file paths or code, and commands exactly as typed. They don't apply to comments.
+- You may include existing file or directory paths as starting pointers (such as the owning module, entry points, or prior-art tests) and targeted test commands for existing packages. Treat paths as starting points, not a fixed list of files to edit, and don't prescribe paths for brand-new files unless the location is a settled decision.
+- Don't include implementation code. Concise data, schema, or interface shapes are fine when prose would be less precise. Write commands exactly as typed. These rules don't apply to comments.
 - Done and cancelled tickets can't be edited. Changes to finished work go in a new ticket.
 
 ## Example

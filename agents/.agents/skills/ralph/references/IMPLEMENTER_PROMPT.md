@@ -12,7 +12,7 @@ Ticket: <ticket number>
 2. Check that you can start. If you can't, change nothing and reply `precondition failed`. You can't start when:
    - the ticket is unclear, or contradicts the spec, and you'd have to guess what it wants, or
    - its Verification section names no commands.
-3. Find this ticket's earlier commits with `git log --grep='^<NN>: ' BASE..HEAD`, where BASE is the ticket's `Base commit:`. Build on them. Fix every blocking finding in this ticket's comments that is still unresolved. Act only on this ticket's comments, never on another ticket's.
+3. Treat any file or directory paths in the ticket as starting points, not a complete list of files to edit. If the ticket has blockers, check what they added or moved with `git log --stat --grep='^<blocker>: '`. Find this ticket's earlier commits with `git log --grep='^<NN>: ' BASE..HEAD`, where BASE is the ticket's `Base commit:`. Build on them. Fix every blocking finding in this ticket's comments that is still unresolved. Act only on this ticket's comments, never on another ticket's.
 4. Implement only what the ticket asks. Leave its Out of scope items alone.
 5. Keep each behavior and its tests in the module that owns it. Follow the ownership named in the spec. If the spec is silent, follow the repo's existing module boundaries. If you can't follow the specified ownership, stop and report the conflict. Call other modules through their public interfaces and leave their decisions to them.
     - Check existing coverage first. Add or update a test only if the existing tests would miss behavior the ticket requires or a regression it fixes.
