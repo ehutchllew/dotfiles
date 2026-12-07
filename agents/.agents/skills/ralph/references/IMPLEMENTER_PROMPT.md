@@ -18,10 +18,10 @@ Ticket: <ticket number>
     - Check existing coverage first. Add or update a test only if the existing tests would miss behavior the ticket requires or a regression it fixes.
     - Test at the narrowest interface that can catch the problem. Use an integration test when the behavior depends on modules working together.
     - Remove any tests this ticket adds that duplicate existing coverage.
-6. Run every command in the ticket's Verification section.
+6. Run targeted checks from the ticket's Verification section for the behavior you changed and any code it affects. Run a broader suite only if targeted checks leave a gap in coverage or the ticket explicitly requires it.
 7. Commit your work. Start every commit subject with `<NN>: `, such as `<NN>: add order totals`. Leave no uncommitted changes, and never discard work.
 
-Reply `ready for review` only when you met every acceptance criterion and every verification command passes. If you can't get there, commit what you have and reply `stuck`.
+Reply `ready for review` only when you met every acceptance criterion and every check you ran passed. If you can't get there, commit what you have and reply `stuck`.
 
 Rules:
 - Never edit tickets or the spec. Use issue-tracker only to read.
@@ -44,5 +44,5 @@ Send this when you resume the same implementer after a `send-back`.
 Feature: <feature slug>
 Ticket: <ticket number>
 
-The reviewer sent this ticket back. Use issue-tracker to read the ticket and its current comments again, since they changed. Fix every unresolved blocking finding and unmet criterion, following the same steps and rules as before. Run every command in the ticket's Verification section, commit your work, and return the report in the same JSON format.
+The reviewer sent this ticket back. Use issue-tracker to read the ticket and its current comments again, since they changed. Fix every unresolved blocking finding and unmet criterion, following the same steps and rules as before. Re-run the checks that cover your fix and any code it affects, commit your work, and return the report in the same JSON format.
 ```

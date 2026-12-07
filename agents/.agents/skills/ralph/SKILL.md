@@ -85,7 +85,7 @@ After an implementer:
 
 | Reply | Operation |
 | --- | --- |
-| `ready for review` | Confirm the report covers every criterion and says every required command passed. Use `hand-off` with the full `HEAD` SHA and criterion IDs. Record `Required checks passed.` instead of listing the commands again. Keep evidence the reviewer can't reproduce. |
+| `ready for review` | Confirm the report covers every criterion and that its verification checks passed with no failures. Use `hand-off` with the full `HEAD` SHA and criterion IDs. Record the commands run and their results, plus any evidence the reviewer can't reproduce. |
 | `stuck` or `precondition failed` | `stop` with its reason and any failed or skipped checks. |
 
 After a reviewer, check these in order and apply the first match:

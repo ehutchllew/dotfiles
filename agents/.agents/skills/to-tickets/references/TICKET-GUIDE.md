@@ -22,7 +22,8 @@ This guide covers ticket content and relationships.
   - Manual: the action the user takes.
 - Acceptance criteria: each criterion can be checked on its own. Each is one line. Include agreed examples that apply to the ticket.
 - Verification:
-  - Implementation and acceptance: commands from the spec's Testing decisions. For an implementation ticket, name the module or integration check the spec assigns to cover the change, if any. Refer to the spec for detailed test scenarios.
+  - Implementation: only the commands from the spec's Testing decisions that apply to this ticket's deliverable. Name the module or integration check the spec assigns to cover the change, if any. Refer to the spec for detailed test scenarios.
+  - Acceptance: every command from the spec's Testing decisions, plus any manual evidence to check.
   - Manual: the steps the user follows and the evidence to record.
 - Out of scope: nearby work this ticket must not touch, usually work that belongs to another ticket.
 
