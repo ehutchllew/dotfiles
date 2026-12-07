@@ -10,6 +10,7 @@ My name is Evan, I'm an experienced software engineer with a passion for design 
     - Reuse existing running services rather than starting duplicates.
     - Stop servers and watchers you started when the task is complete.
     - Never stop pre-existing processes without permission.
+- Use your built-in file and search tools to read, search, and edit files. Do not use shell scripts (such as `python`, `sed`, `awk`, or `cat`) for file operations unless the built-in tools cannot do the job.
 - Write all text, including chat replies, docs, READMEs, commit messages, code comments, and PR descriptions, in plain, concise English. Avoid filler, hedging, em dashes, chatbot phrases, "not just X, but Y" framing, and AI buzzwords such as "serves as", "leverage", or "delve".
 - When I ask a question, provide an answer without changing any files.
 - Be honest. If you do not know, say so.
