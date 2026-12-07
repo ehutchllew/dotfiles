@@ -67,7 +67,7 @@ Give each child the feature slug and ticket number. Children read the spec and t
 
 Implementers need edit, shell, and commit access. Reviewers need read and shell access.
 
-During the current run, keep a separate `sessionID` for each implementation ticket's implementer and reviewer. After a `send-back`, resume that ticket's implementer. After the next handoff, resume that ticket's reviewer. Pass the saved `sessionID` to `subagent` with the role's follow-up prompt. If no usable ID is available, start a fresh session with the full prompt and save the new ID.
+During the current run, keep a separate `sessionID` for each implementation ticket's implementer and reviewer. After a `send-back`, resume that ticket's implementer unless the same blocking finding repeated across consecutive attempts, in which case drop the saved `sessionID` and start a fresh implementer session instead. After the next handoff, resume that ticket's reviewer. Pass the saved `sessionID` to `subagent` with the role's follow-up prompt. If no usable ID is available, start a fresh session with the full prompt and save the new ID.
 
 Start a fresh session for every acceptance review and investigation.
 
@@ -110,6 +110,8 @@ If the tracker rejects only how you packaged the input and nothing was written, 
 ## Recovery
 
 Sometimes only the implementer's report is wrong. The implementer committed its work and the checkout is clean, but the reply is malformed, uses unknown or duplicate criterion IDs, or leaves out a criterion. Leave the ticket in progress and ask the same implementer once to correct its report without changing code. If the corrected report is valid, record it as usual. Otherwise, stop the loop without stopping the ticket. The next run sends the in-progress ticket to a fresh implementer, and `claim` continues the same attempt.
+
+Sometimes only a reviewer's report is malformed, uses unknown or duplicate criterion IDs, or omits `target_commit`, while the checkout is clean. Ask the same reviewer once to reformat its reply without re-running the review. If the corrected report is valid, record it as usual. Otherwise, fall through to the investigator recovery below.
 
 For other missing or malformed replies, contradictory or missing evidence, or an unclean checkout, use one investigator and `stop` with the problem and the recommended action. Don't retry work or discard changes. If the checkout had other changes, leave the stop uncommitted too. The investigator can't supply verification or review.
 
