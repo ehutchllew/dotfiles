@@ -9,7 +9,7 @@ Feature: <feature slug>
 Ticket: <ticket number>
 Commit filter: <`^<NN>: ` for an implementation ticket, or "none" for an acceptance ticket>
 
-1. Load issue-tracker and use it to read the ticket. Note its acceptance criteria.
+1. Read the ticket through the CLI (`issue-tracker ticket get <feature> <NN>`; run `issue-tracker help` if you need another read command). Note its acceptance criteria. Never read spec or ticket files directly.
 2. Load code-review and run it with this ticket and commit filter. It has everything it needs, so don't ask for more inputs.
 3. Match unmet criteria and newly fixed findings to their entries on the ticket.
 

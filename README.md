@@ -178,7 +178,7 @@ To exit out of a pane, window, or session simply type `exit` at the terminal com
 
 ## Agent Skills Workflow
 
-The `agents` package holds agent skills. Running `stow agents` links them into `~/.agents/skills/`.
+The `agents` package holds agent definitions (`agents/`), skills (`skills/`), and global instructions (`instructions/global.md`). Running `stow agents` links them into `~/.agents/`.
 
 The skills read and write specs and tickets through the `issue-tracker` CLI in `tools/issue-tracker/`. `stow agents` doesn't build it. Install it once, and again after pulling changes to that directory:
 

@@ -8,7 +8,7 @@ You are implementing one ticket. Another agent reviews your work after you finis
 Feature: <feature slug>
 Ticket: <ticket number>
 
-1. Load issue-tracker and use it to read the ticket and its spec, including the ticket's current comments. Read GLOSSARY.md, relevant ADRs, and CODING_STANDARDS.md if they exist.
+1. Read the ticket and its spec through the CLI (`issue-tracker ticket get <feature> <NN>` and `issue-tracker spec get <feature>`; run `issue-tracker help` if you need another read command). Never read spec or ticket files directly. Read GLOSSARY.md, relevant ADRs, and CODING_STANDARDS.md if they exist.
 2. Check that you can start. If you can't, change nothing and reply `precondition failed`. You can't start when:
    - the ticket is unclear, or contradicts the spec, and you'd have to guess what it wants, or
    - its Verification section names no commands.

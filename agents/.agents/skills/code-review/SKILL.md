@@ -16,7 +16,7 @@ Perform both axes yourself, using shared inputs and verification results. Don't 
 
 ## 1. Gather inputs
 
-Use what the caller supplies. Infer the rest, and ask only for what you can't infer. Load `issue-tracker` to read specs and tickets. With a ticket, read it and its spec. For feature acceptance, also read the manual tickets needed for evidence.
+Use what the caller supplies. Infer the rest, and ask only for what you can't infer. With a ticket, fetch it and its spec through the `issue-tracker` CLI (`issue-tracker spec get <feature>`, `issue-tracker ticket get <feature> <NN>`). For feature acceptance, also fetch the manual tickets needed for evidence (`issue-tracker ticket list <feature>`). Run `issue-tracker help` if you need another read command. Never read spec or ticket files directly.
 
 | Input | Values | If not supplied |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Report earlier not-blocking findings that are now gone as `Fixed:`. Don't repeat
 
 Review only the changed code and earlier blocking Standards findings. Documented repo rules override the baselines. Skip anything tooling enforces. Cite the file, hunk, and rule for each finding.
 
-In feature accpetance, also check the tests added across every ticket in the range against the boundary baseline. If any tests violate the boundary, name them, their location, and the module that owns the behavior.
+In feature acceptance, also check the tests added across every ticket in the range against the boundary baseline. If any tests violate the boundary, name them, their location, and the module that owns the behavior.
 
 ### Spec
 
