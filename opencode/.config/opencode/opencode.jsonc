@@ -3,5 +3,5 @@
 	"default_agent": "plan",
 	"shell": "/bin/zsh",
 	"update": "disable",
-	"instructions": ["~/.agents/skills/unslop/SKILL.md"],
+	"instructions": ["~/.agents/instructions/global.md"],
 }

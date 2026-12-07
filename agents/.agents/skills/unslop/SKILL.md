@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Rules for plain, non-AI-sounding prose. Load before writing or editing text for people to read such as docs, READMEs, commit messages, PR descriptions, issue text, or chat replies. Use when the user asks for concise or succinct answers or to unslop, humanize, de-AI, or tighten writing.
+description: Rules for plain, non-AI-sounding prose. Load before writing or editing longer human-facing text such as docs, READMEs, PR descriptions, or issue text, or when the user asks to unslop, humanize, de-AI, or tighten writing.
 ---
 
 # Unslop
