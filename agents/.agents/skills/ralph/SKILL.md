@@ -136,7 +136,7 @@ Ralph stopped: <feature accepted | ticket stopped | report rejected | findings n
 
 | Ticket | Kind | Phase | Status | Attempt / limit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 01 | implementation | review | done | 1 / 3 | |
+| 01 | implementation | review | done | 1 / 5 | |
 | 02 | manual | | open | | waiting on the user |
 | 03 | acceptance | | open | | blocked by 02 |
 

@@ -16,26 +16,26 @@ Perform both axes yourself, using shared inputs and verification results. Don't 
 
 ## 1. Gather inputs
 
-Use what the caller supplies. Infer the rest, and ask only for what you can't infer. With a ticket, fetch it and its spec through the `issue-tracker` CLI (`issue-tracker spec get <feature>`, `issue-tracker ticket get <feature> <NN>`). For feature acceptance, also fetch the manual tickets needed for evidence (`issue-tracker ticket list <feature>`). Run `issue-tracker help` if you need another read command. Never read spec or ticket files directly.
+Use what the caller supplies. Infer what is missing for standalone reviews, and ask only for what you can't infer.
 
 | Input | Values | If not supplied |
 | --- | --- | --- |
-| Ticket | A feature and a ticket number | Review a range instead. |
-| Range | A base commit and a target commit | Read them from the ticket. Otherwise ask for the base, and treat the target as the working tree. |
+| Mode | `change review`, `ticket review`, or `feature acceptance` | Default to `change review`. |
+| Range | A base commit and a target commit (or the working tree) | In `change review`, default the base to the merge-base with the default branch and the target to the working tree. In `ticket review` or `feature acceptance`, stop and report missing commits. |
 | Commit filter | A pattern that matches the subjects of the commits to review | Review every commit in the range. |
-| Context | Anything else to use, such as requirement documents, commands to run, or findings from an earlier review | With a ticket, use its spec, its Verification section, and its comments. Without one, look for ticket references in the commit messages, then ask for requirements. If there are none, skip the Spec axis. |
+| Requirements | Spec, ticket deliverable, acceptance criteria, and out-of-scope items | Ask for requirements if needed. If there are none, skip the Spec axis. |
+| Verification | Every-ticket gates, targeted or full commands, and manual evidence to check | Infer relevant repo checks for `change review`. |
+| Earlier findings | Blocking and unresolved not-blocking findings from earlier reviews | None. |
 
-Context only adds to what a ticket provides. It never replaces the ticket's requirements or commands.
+Modes:
 
-The ticket decides the mode:
-
-- Feature acceptance: an acceptance ticket. Review everything in the range against the whole current spec. Read tickets only for manual evidence.
-- Ticket review: an implementation ticket with both `Base commit:` and `Target commit:`. Review its work against the ticket and its spec.
-- Change review: anything else. Review a diff against whatever requirements exist, including a ticket that isn't ready for ticket review.
+- **Feature acceptance**: review everything in the range against the whole current spec and supplied manual evidence.
+- **Ticket review**: review one ticket's work against its deliverable, criteria, out-of-scope items, and spec.
+- **Change review**: review a diff against whatever requirements exist.
 
 ## 2. Pin the range
 
-Resolve both ends with `git rev-parse --verify <ref>^{commit}`. Then check that the base is in the target's history with `git merge-base --is-ancestor <base> <target>`. If either check fails, the range doesn't describe the work, so stop and report it. Never replace a missing ticket commit with `HEAD` or a guess.
+Resolve both ends with `git rev-parse --verify <ref>^{commit}` (skip target resolution when the target is the working tree). Then check that the base is in the target's history with `git merge-base --is-ancestor <base> <target>`. If either check fails, the range doesn't describe the work, so stop and report it. Never replace a missing commit in `ticket review` or `feature acceptance` with `HEAD` or a guess.
 
 Collect the code to review:
 
@@ -50,10 +50,10 @@ An empty diff ends a change review with "No changes to review." In the other mod
    - If the target is the working tree, run there.
    - If the target is a commit, run only when `git status --short` prints nothing and `git diff --name-only <target> HEAD` lists nothing, or only spec and ticket files. Otherwise report verification as `blocked` and list what differs.
 2. Choose checks based on the range's diff, or the working tree's diff if it is the target. Include the behavior the diff changes and code that depends on it.
-    - Run targeted checks for the changed behavior and any code it affects. Run a broader suite only if targeted checks leave a gap in that coverage or the review explicitly requires the broader run.
+    - Run any required every-ticket gates plus targeted checks for the changed behavior and any code it affects. Run a broader suite only if targeted checks leave a gap in that coverage or the review requires the broader run.
     - On feature acceptance, ensure all required checks pass.
 3. For the relevant checks you've identified in step 2 above, run them yourself even when someone else reports they passed. The one exception is for checks you've previously run that haven't had any code changes since you last ran the verifications. If you do reuse a result report it as being a reused result.
-4. In feature acceptance, check that the evidence on manual tickets covers the required scenarios for the code under review. Reuse earlier evidence if the relevant code and scenarios haven't changed. Don't perform a manual check yourself.
+4. In feature acceptance, check that the supplied manual evidence covers the required scenarios for the code under review. Reuse earlier evidence if the relevant code and scenarios haven't changed. Don't perform a manual check yourself.
 
 Report one verification status:
 
@@ -76,7 +76,7 @@ Also read the [smell baseline](references/smell-baseline.md) and the [boundary b
 
 ## 5. Review the two axes
 
-Collect earlier blocking findings and unresolved not-blocking findings from Context and ticket comments. Ignore findings recorded before the ticket's last `revise`. Recheck blocking findings even if the latest change didn't touch their code.
+Collect earlier blocking findings and unresolved not-blocking findings from the supplied inputs. Recheck blocking findings even if the latest change didn't touch their code.
 
 Report earlier not-blocking findings that are now gone as `Fixed:`. Don't repeat those still present.
 
@@ -84,15 +84,15 @@ Report earlier not-blocking findings that are now gone as `Fixed:`. Don't repeat
 
 Review only the changed code and earlier blocking Standards findings. Documented repo rules override the baselines. Skip anything tooling enforces. Cite the file, hunk, and rule for each finding.
 
-In feature acceptance, also check the tests added across every ticket in the range against the boundary baseline. If any tests violate the boundary, name them, their location, and the module that owns the behavior.
+In feature acceptance, also check all tests added in the range against the boundary baseline. If any tests violate the boundary, name them, their location, and the module that owns the behavior.
 
 ### Spec
 
 Check the requirements for the current mode:
 
 - Change review: the available requirements.
-- Ticket review: the ticket. Its covered stories don't make it responsible for other tickets' work.
-- Feature acceptance: the whole current spec. Check that all stories work together. Read code and tests even when they predate the range. Read other tickets only for manual evidence, and don't treat ticket statuses as proof.
+- Ticket review: the ticket. Its covered stories don't make it responsible for other tickets' work. Treat any `Code references` as starting points for navigation, not requirements.
+- Feature acceptance: the whole current spec. Check that all stories work together. Read code and tests even when they predate the range. Use the supplied manual evidence.
 
 Read the code at the target when needed to judge behavior. Quote the requirement and cite the code for each finding. Unused abstractions and parameters belong to Standards, not unrequested behavior.
 
@@ -109,7 +109,6 @@ Label each finding with a category:
 | unresolved earlier finding | yes | An earlier blocking finding is still present. |
 | failed verification | yes | A failed command shows unmet behavior. Name the behavior. |
 | smell | no | Code or a test matches an entry in a baseline. |
-| ticket problem | no | Feature acceptance only. A ticket is inconsistent with the spec or code. |
 
 Blocked verification isn't a finding. It shows only in the verification status.
 

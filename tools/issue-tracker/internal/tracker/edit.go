@@ -461,6 +461,10 @@ func (tr *Tracker) TicketCreate(id string, in *TicketCreateInput) (*WriteResult,
 	if err != nil {
 		return nil, err
 	}
+	codeRefs, err := sectionBody("code_references", in.CodeReferences, false)
+	if err != nil {
+		return nil, err
+	}
 
 	unlock, err := tr.lock(id, true)
 	if err != nil {
@@ -510,6 +514,9 @@ func (tr *Tracker) TicketCreate(id string, in *TicketCreateInput) (*WriteResult,
 	section("Verification", verification)
 	if outOfScope != nil {
 		section("Out of scope", outOfScope)
+	}
+	if codeRefs != nil {
+		section("Code references", codeRefs)
 	}
 	lines = append(lines, "", "## Comments")
 	data := []byte(strings.Join(lines, "\n") + "\n")
@@ -600,6 +607,7 @@ func (tr *Tracker) TicketEdit(id string, n int, ifMatch string, in *TicketEditIn
 		{"What to build", "what_to_build", in.WhatToBuild, true},
 		{"Verification", "verification", in.Verification, true},
 		{"Out of scope", "out_of_scope", in.OutOfScope, false},
+		{"Code references", "code_references", in.CodeReferences, false},
 	} {
 		if s.text == nil {
 			continue

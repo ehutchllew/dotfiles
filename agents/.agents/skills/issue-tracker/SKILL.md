@@ -1,6 +1,6 @@
 ---
 name: issue-tracker
-description: Reads and writes specs and tickets through the issue-tracker CLI. Load whenever a skill needs to read or write a spec or ticket.
+description: Writes specs and tickets through the issue-tracker CLI and documents its state rules. Load whenever a skill writes a spec or ticket or manages ticket state. Read-only callers can invoke the CLI directly without loading this skill.
 ---
 
 # Issue tracker

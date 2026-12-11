@@ -33,7 +33,7 @@ Use this skill when:
 
 ## 2. Explore the code
 
-If you haven't inspected the code that the spec touches, do so. Use the terms in `GLOSSARY.md` and respect relevant ADRs.
+Reuse code locations already surfaced in this conversation, including grilling research and its summary. Explore only for gaps, such as specific entry points, prior-art tests, or prefactor opportunities not yet checked. Use the terms in `GLOSSARY.md` and respect relevant ADRs.
 
 Look for prefactoring that would make the feature tickets smaller or simpler. Plan each prefactor as its own ticket that comes before the tickets it helps.
 
@@ -47,6 +47,7 @@ Keep each behavior in the module the spec names. If the spec doesn't name one, f
 - Acceptance criteria state what the deliverable must do. They are not a todo list.
 - Every criterion must be something the ticket's Verification can confirm. If only a person can check it, such as a visual check when the repo has no browser automation, put it in a manual ticket instead.
 - Carry over agreed examples where they apply. If the spec leaves an observable requirement undecided, ask for a decision through `to-spec` rather than deciding it in a ticket.
+- Record relevant existing paths in `Code references` (owning module, entry points or symbols, prior-art tests) with a one-line reason each. Never put file paths in `Acceptance criteria`.
 - Most deliverables are vertical slices:
   - A slice cuts a narrow path through every layer it needs, such as schema, API, UI, and tests.
   - A finished slice can be shown working or checked on its own.
@@ -83,7 +84,7 @@ Draft one implementation ticket for each unresolved not-blocking finding, or one
 
 Skip this step when the feature has no tickets.
 
-- For every unfinished ticket you change, `revise` it with the reason before editing its content or blockers. This applies to every kind, in any phase, including `in-progress` and `stopped` tickets.
+- For every unfinished ticket you change, `revise` it with the reason before editing its content or blockers. Refresh its `Code references` if any paths moved or changed. This applies to every kind, in any phase, including `in-progress` and `stopped` tickets.
 - Add new tickets for changes to `done` work, including any manual scenarios that need to run again after a repair. `comment` on each affected `done` ticket with a note naming the new ticket and the reason.
 - `cancel` work that no longer applies.
 - If the current acceptance ticket is `done`, add a new one. Otherwise, after its new blockers are published, `revise` it and update its blockers, covered stories, and spec revision to match the new breakdown.

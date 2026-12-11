@@ -29,7 +29,7 @@ const (
 var TicketMetaOrder = []string{"Kind", "Phase", "Status", "Attempt", "Blocked by", "Covers", "Spec revision", "Base commit", "Target commit", "Next criterion"}
 
 // TicketSectionOrder is the canonical order of ticket sections.
-var TicketSectionOrder = []string{"What to build", "Acceptance criteria", "Verification", "Out of scope", "Comments"}
+var TicketSectionOrder = []string{"What to build", "Acceptance criteria", "Verification", "Out of scope", "Code references", "Comments"}
 
 var fieldKinds = map[string][]string{
 	"Kind":           {KindImplementation, KindAcceptance, KindManual},

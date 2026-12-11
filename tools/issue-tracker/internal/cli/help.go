@@ -137,7 +137,7 @@ unresolved not-blocking findings since that revise stay in the body.
 Creates .scratch/FEATURE/issues/NN-<slug>.md with the next unused number
 and the starting state for its kind. covers is required; use [] for none.
 Acceptance tickets get spec_revision from the spec unless given. Optional:
-blocked_by, out_of_scope, slug.
+blocked_by, out_of_scope, code_references, slug.
 
 Input:
 {"title":"Show order item counts","kind":"implementation",
@@ -145,7 +145,8 @@ Input:
  "what_to_build":"Show the total item quantity in the order summary.",
  "criteria":["An empty order shows an item count of zero."],
  "verification":"Run ` + "`npm test`" + `.",
- "out_of_scope":"- Order totals."}
+ "out_of_scope":"- Order totals.",
+ "code_references":"- ` + "`src/orders/summary.ts`" + `: current order summary rendering."}
 `,
 	"ticket edit": `Usage: issue-tracker ticket edit FEATURE NN --input FILE --if-match HASH
 
@@ -156,7 +157,8 @@ An edit that would break validation fails with would_invalidate; for example,
 revise an in-progress acceptance ticket before adding blockers to it.
 
 Fields: title, blocked_by, covers, spec_revision (acceptance),
-what_to_build, criteria, verification, out_of_scope ("" removes it).
+what_to_build, criteria, verification, out_of_scope ("" removes it),
+code_references ("" removes it).
 
 Input:
 {"criteria":["An empty order shows an item count of zero.",

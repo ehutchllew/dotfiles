@@ -142,35 +142,37 @@ var SpecEditFields = []string{"change", "approved", "history", "title", "attempt
 
 // TicketCreateInput is the payload for `ticket create`.
 type TicketCreateInput struct {
-	Title        string      `json:"title"`
-	Kind         string      `json:"kind"`
-	Slug         string      `json:"slug"`
-	BlockedBy    []TicketRef `json:"blocked_by"`
-	Covers       *[]string   `json:"covers"`
-	SpecRevision int         `json:"spec_revision"`
-	WhatToBuild  string      `json:"what_to_build"`
-	Criteria     []string    `json:"criteria"`
-	Verification string      `json:"verification"`
-	OutOfScope   string      `json:"out_of_scope"`
+	Title          string      `json:"title"`
+	Kind           string      `json:"kind"`
+	Slug           string      `json:"slug"`
+	BlockedBy      []TicketRef `json:"blocked_by"`
+	Covers         *[]string   `json:"covers"`
+	SpecRevision   int         `json:"spec_revision"`
+	WhatToBuild    string      `json:"what_to_build"`
+	Criteria       []string    `json:"criteria"`
+	Verification   string      `json:"verification"`
+	OutOfScope     string      `json:"out_of_scope"`
+	CodeReferences string      `json:"code_references"`
 }
 
 // TicketCreateFields lists the fields `ticket create` accepts.
-var TicketCreateFields = []string{"title", "kind", "slug", "blocked_by", "covers", "spec_revision", "what_to_build", "criteria", "verification", "out_of_scope"}
+var TicketCreateFields = []string{"title", "kind", "slug", "blocked_by", "covers", "spec_revision", "what_to_build", "criteria", "verification", "out_of_scope", "code_references"}
 
 // TicketEditInput is the payload for `ticket edit`.
 type TicketEditInput struct {
-	Title        *string      `json:"title"`
-	BlockedBy    *[]TicketRef `json:"blocked_by"`
-	Covers       *[]string    `json:"covers"`
-	SpecRevision *int         `json:"spec_revision"`
-	WhatToBuild  *string      `json:"what_to_build"`
-	Criteria     *[]string    `json:"criteria"`
-	Verification *string      `json:"verification"`
-	OutOfScope   *string      `json:"out_of_scope"`
+	Title          *string      `json:"title"`
+	BlockedBy      *[]TicketRef `json:"blocked_by"`
+	Covers         *[]string    `json:"covers"`
+	SpecRevision   *int         `json:"spec_revision"`
+	WhatToBuild    *string      `json:"what_to_build"`
+	Criteria       *[]string    `json:"criteria"`
+	Verification   *string      `json:"verification"`
+	OutOfScope     *string      `json:"out_of_scope"`
+	CodeReferences *string      `json:"code_references"`
 }
 
 // TicketEditFields lists the fields `ticket edit` accepts.
-var TicketEditFields = []string{"title", "blocked_by", "covers", "spec_revision", "what_to_build", "criteria", "verification", "out_of_scope"}
+var TicketEditFields = []string{"title", "blocked_by", "covers", "spec_revision", "what_to_build", "criteria", "verification", "out_of_scope", "code_references"}
 
 // DecodeOp decodes a state operation payload.
 func DecodeOp(op string, data []byte) (*OpInput, error) {

@@ -118,6 +118,7 @@ Target commit: <sha>                   (set by hand-off or start-review)
 
 ## Verification
 ## Out of scope                        (optional)
+## Code references                     (optional)
 ## Comments
 ```
 

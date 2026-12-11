@@ -150,6 +150,21 @@ func TestTicketEdits(t *testing.T) {
 	if w := okReply[writeReply](r, `{"title":"Prefactor"}`, ticketEditArgs(r, "02")...); !w.Unchanged || w.Hash != tk.Hash {
 		t.Fatalf("no-op edit: %+v", w)
 	}
+
+	// Code references can be added on create, edited, and removed.
+	created := okReply[writeReply](r, `{"title":"With refs","kind":"implementation","covers":[],"what_to_build":"Build it.","criteria":["It works."],"verification":"Run tests.","code_references":"- src/a.go: entry point."}`, "ticket", "create", co, "--input", "-")
+	got := r.read(created.Changed[0])
+	if !strings.Contains(got, "## Verification\n\nRun tests.\n\n## Code references\n\n- src/a.go: entry point.\n\n## Comments\n") {
+		t.Fatalf("code_references on create:\n%s", got)
+	}
+	r.ok(`{"code_references":"- src/b.go: moved entry point."}`, ticketEditArgs(r, created.Ticket)...)
+	if !strings.Contains(r.read(created.Changed[0]), "## Code references\n\n- src/b.go: moved entry point.\n\n## Comments\n") {
+		t.Fatalf("code_references on edit:\n%s", r.read(created.Changed[0]))
+	}
+	r.ok(`{"code_references":""}`, ticketEditArgs(r, created.Ticket)...)
+	if strings.Contains(r.read(created.Changed[0]), "## Code references") {
+		t.Fatalf("code_references not removed:\n%s", r.read(created.Changed[0]))
+	}
 }
 
 func TestCriterionIDsSurviveReordering(t *testing.T) {

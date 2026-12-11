@@ -9,9 +9,16 @@ Feature: <feature slug>
 Ticket: <ticket number>
 Commit filter: <`^<NN>: ` for an implementation ticket, or "none" for an acceptance ticket>
 
-1. Read the ticket through the CLI (`issue-tracker ticket get <feature> <NN>`; run `issue-tracker help` if you need another read command). Note its acceptance criteria. Never read spec or ticket files directly.
-2. Load code-review and run it with this ticket and commit filter. It has everything it needs, so don't ask for more inputs.
-3. Match unmet criteria and newly fixed findings to their entries on the ticket.
+1. Read the ticket and its spec through the CLI (`issue-tracker ticket get <feature> <NN>` and `issue-tracker spec get <feature>`; run `issue-tracker help` if you need another read command). For an acceptance ticket, list tickets with `issue-tracker ticket list <feature>`, then run `issue-tracker ticket get <feature> <MM>` on each manual ticket to fetch its evidence. Note the ticket's acceptance criteria. Never read spec or ticket files directly.
+2. Check that the ticket has both `Base commit:` and `Target commit:`. Never guess a missing commit; if either is missing, set `target_commit` to null, report verification as `blocked`, and give the reason.
+3. Load `code-review` and run it with these inputs from the documents you fetched:
+   - Mode: `ticket review` for an implementation ticket, or `feature acceptance` for an acceptance ticket.
+   - Range: the ticket's `Base commit:` and `Target commit:`.
+   - Commit filter: the filter above.
+   - Requirements: the ticket's deliverable, criteria, out-of-scope items, and the spec. Treat any `Code references` as navigation hints, not requirements.
+   - Verification: the ticket's Verification commands, plus manual evidence for an acceptance ticket.
+   - Earlier findings: blocking and unresolved not-blocking findings from the ticket's comments since its last `revise`.
+4. Match unmet criteria and newly fixed findings to their entries on the ticket.
 
 On a repeat review, use the earlier review as context and keep the ticket's full range and commit filter. Check the current requirements and recheck earlier blocking findings.
 
@@ -36,5 +43,5 @@ Send this when you resume the same reviewer after the implementer hands the tick
 Feature: <feature slug>
 Ticket: <ticket number>
 
-This ticket is back for review. Use issue-tracker to read the ticket again for its current target commit, criteria, and findings. You can reuse context that hasn't changed since your last review. Follow the same rules, including repeat reviews, and return the full report for the latest target in the same JSON format.
+This ticket is back for review. Run `issue-tracker ticket get <feature> <NN>` for its current target commit, criteria, and findings. Also refresh the spec with `issue-tracker spec get <feature> --if-changed <hash>` (omit `--if-changed` if the spec is no longer in your context). You can reuse context that hasn't changed since your last review. Follow the same rules, including repeat reviews, and return the full report for the latest target in the same JSON format.
 ```
