@@ -35,7 +35,7 @@ Use this skill when:
 
 Reuse code locations already surfaced in this conversation, including grilling research and its summary. Explore only for gaps, such as specific entry points, prior-art tests, or prefactor opportunities not yet checked. Use the terms in `GLOSSARY.md` and respect relevant ADRs.
 
-Look for prefactoring that simplifies multiple downstream tickets or carries its own risk. Plan each such prefactor as its own ticket before the tickets it helps. Leave minor setup inside the feature ticket that needs it.
+Give a prefactor its own ticket only when it simplifies multiple downstream tickets, or when reviewing the refactor on its own reduces risk. State that benefit in the breakdown, and place the ticket before the tickets it helps. Leave minor setup inside the first feature ticket that needs it.
 
 Keep each behavior in the module the spec names. If the spec doesn't name one, follow the repo's existing module boundaries.
 
@@ -43,11 +43,11 @@ Keep each behavior in the module the spec names. If the spec doesn't name one, f
 
 ### Implementation tickets
 
-- Let the spec's scope decide the ticket count, not a target number. A small feature can be one implementation ticket plus acceptance; a large feature may need 10 or more.
+- Let the spec's scope decide the ticket count, not a target number. A small feature can be one implementation ticket, any required manual tickets, and acceptance; a large feature may need many tickets.
 - Size each ticket around one deliverable you can check on its own without shipping incorrect behavior:
   - Never bundle two independent deliverables into one ticket. Treat "and" in the title as a cue to check for unrelated deliverables, not an automatic split.
   - Don't split one cohesive deliverable into micro-tickets just to have more tickets.
-  - Split a large deliverable when it covers too many concerns or acceptance criteria for one implementer and reviewer cycle to handle cleanly.
+  - Split a large deliverable when it covers too many concerns for one implementer and reviewer cycle to handle cleanly, or when a send-back on one part would force re-review of an unrelated part.
   - Put a safety requirement in the first ticket that introduces the risk it guards against.
 - Acceptance criteria state what the deliverable must do. They are not a todo list.
 - Every criterion must be something the ticket's Verification can confirm. If only a person can check it, such as a visual check when the repo has no browser automation, put it in a manual ticket instead.
