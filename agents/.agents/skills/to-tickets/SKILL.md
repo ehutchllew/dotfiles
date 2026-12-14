@@ -35,7 +35,7 @@ Use this skill when:
 
 Reuse code locations already surfaced in this conversation, including grilling research and its summary. Explore only for gaps, such as specific entry points, prior-art tests, or prefactor opportunities not yet checked. Use the terms in `GLOSSARY.md` and respect relevant ADRs.
 
-Look for prefactoring that would make the feature tickets smaller or simpler. Plan each prefactor as its own ticket that comes before the tickets it helps.
+Look for prefactoring that simplifies multiple downstream tickets or carries its own risk. Plan each such prefactor as its own ticket before the tickets it helps. Leave minor setup inside the feature ticket that needs it.
 
 Keep each behavior in the module the spec names. If the spec doesn't name one, follow the repo's existing module boundaries.
 
@@ -43,7 +43,12 @@ Keep each behavior in the module the spec names. If the spec doesn't name one, f
 
 ### Implementation tickets
 
-- Each ticket holds one deliverable you can check on its own without shipping incorrect behavior. Put a safety requirement in the first ticket that introduces the risk it guards against. Treat "and" in the title as a cue to check for unrelated deliverables, not an automatic split.
+- Let the spec's scope decide the ticket count, not a target number. A small feature can be one implementation ticket plus acceptance; a large feature may need 10 or more.
+- Size each ticket around one deliverable you can check on its own without shipping incorrect behavior:
+  - Never bundle two independent deliverables into one ticket. Treat "and" in the title as a cue to check for unrelated deliverables, not an automatic split.
+  - Don't split one cohesive deliverable into micro-tickets just to have more tickets.
+  - Split a large deliverable when it covers too many concerns or acceptance criteria for one implementer and reviewer cycle to handle cleanly.
+  - Put a safety requirement in the first ticket that introduces the risk it guards against.
 - Acceptance criteria state what the deliverable must do. They are not a todo list.
 - Every criterion must be something the ticket's Verification can confirm. If only a person can check it, such as a visual check when the repo has no browser automation, put it in a manual ticket instead.
 - Carry over agreed examples where they apply. If the spec leaves an observable requirement undecided, ask for a decision through `to-spec` rather than deciding it in a ticket.
